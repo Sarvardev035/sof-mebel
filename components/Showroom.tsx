@@ -4,67 +4,48 @@ import { ImageWithFallback } from "./ui/ImageWithFallBack";
 import { useState } from "react";
 import { X, ZoomIn, ChevronLeft, ChevronRight } from "lucide-react";
 
+const INITIAL_COUNT = 16;
+
 const galleryImages = [
-  {
-    id: 1,
-    url: "https://images.unsplash.com/photo-1687180498602-5a1046defaa4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBmdXJuaXR1cmUlMjBzaG93cm9vbSUyMGludGVyaW9yfGVufDF8fHx8MTc3MTg0MDAzOHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-    title: "Main Showroom",
-    category: "Interior",
-    span: "col-span-2 row-span-2",
-  },
-  {
-    id: 2,
-    url: "https://images.unsplash.com/photo-1766802981823-7952790a7eba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBmdXJuaXR1cmUlMjBzdG9yZSUyMGRpc3BsYXl8ZW58MXx8fHwxNzcxODUzMTY4fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-    title: "Display Area",
-    category: "Showcase",
-    span: "col-span-1 row-span-1",
-  },
-  {
-    id: 3,
-    url: "https://images.unsplash.com/photo-1707299231603-6c0a93e0f7fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbGVnYW50JTIwbGl2aW5nJTIwcm9vbSUyMGludGVyaW9yfGVufDF8fHx8MTc3MTc5MDExMHww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-    title: "Living Room Setup",
-    category: "Display",
-    span: "col-span-1 row-span-1",
-  },
-  {
-    id: 4,
-    url: "https://images.unsplash.com/photo-1768946131535-b90bad125f16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb250ZW1wb3JhcnklMjBiZWRyb29tJTIwZnVybml0dXJlfGVufDF8fHx8MTc3MTg0Njc1MXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-    title: "Bedroom Collection",
-    category: "Display",
-    span: "col-span-1 row-span-2",
-  },
-  {
-    id: 5,
-    url: "https://images.unsplash.com/photo-1766802981817-776406db6807?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkZXNpZ25lciUyMGZ1cm5pdHVyZSUyMGV4aGliaXRpb258ZW58MXx8fHwxNzcxODUzMTY5fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-    title: "Designer Exhibition",
-    category: "Featured",
-    span: "col-span-1 row-span-1",
-  },
-  {
-    id: 6,
-    url: "https://images.unsplash.com/photo-1763231575952-98244918f99b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxsdXh1cnklMjBkaW5pbmclMjByb29tJTIwc2V0dXB8ZW58MXx8fHwxNzcxODUzMTY5fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-    title: "Dining Experience",
-    category: "Display",
-    span: "col-span-1 row-span-1",
-  },
-  {
-    id: 7,
-    url: "https://images.unsplash.com/photo-1737233347389-24bc3f3fe3a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcmVtaXVtJTIwaG9tZSUyMG9mZmljZSUyMGZ1cm5pdHVyZXxlbnwxfHx8fDE3NzE4NTMxNzB8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-    title: "Office Suite",
-    category: "Display",
-    span: "col-span-2 row-span-1",
-  },
-  {
-    id: 8,
-    url: "https://images.unsplash.com/photo-1759038086846-c97a8adfce98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBsb3VuZ2UlMjBhcmVhJTIwaW50ZXJpb3J8ZW58MXx8fHwxNzcxODUzMTcwfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-    title: "Lounge Area",
-    category: "Display",
-    span: "col-span-1 row-span-1",
-  },
+  { id: 1, url: "/pic/91.jpg" },
+  { id: 2, url: "/pic/92.jpg" },
+  { id: 3, url: "/pic/93.png" },
+  { id: 4, url: "/pic/94.png" },
+  { id: 5, url: "/pic/95.jpg" },
+  { id: 6, url: "/pic/96.jpg" },
+  { id: 7, url: "/pic/97.png" },
+  { id: 8, url: "/pic/98.png" },
+  { id: 9, url: "/pic/99.png" },
+  { id: 10, url: "/pic/100.png" },
+  { id: 11, url: "/pic/101.jpg" },
+  { id: 12, url: "/pic/102.jpg" },
+  { id: 13, url: "/pic/103.png" },
+  { id: 14, url: "/pic/104.png" },
+  { id: 15, url: "/pic/105.png" },
+  { id: 16, url: "/pic/106.png" },
+  { id: 17, url: "/pic/107.png" },
+  { id: 18, url: "/pic/108.png" },
+  { id: 19, url: "/pic/109.jpg" },
+  { id: 20, url: "/pic/110.jpg" },
+  { id: 21, url: "/pic/111.png" },
+  { id: 22, url: "/pic/112.png" },
+  { id: 23, url: "/pic/113.jpg" },
+  { id: 24, url: "/pic/114.jpg" },
+  { id: 25, url: "/pic/115.jpg" },
+  { id: 26, url: "/pic/116.jpg" },
+  { id: 27, url: "/pic/117.jpg" },
+  { id: 28, url: "/pic/118.jpg" },
+  { id: 29, url: "/pic/119.jpg" },
+  { id: 30, url: "/pic/120.jpg" },
 ];
 
 export function Showroom() {
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
+
+  const visibleImages = showAll
+    ? galleryImages
+    : galleryImages.slice(0, INITIAL_COUNT);
 
   const handleNext = () => {
     if (selectedImage !== null) {
@@ -130,46 +111,77 @@ export function Showroom() {
           </motion.p>
         </div>
 
-        <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6 mb-16'>
-          {galleryImages.map((image, index) => (
-            <motion.div
-              key={image.id}
-              initial={{ opacity: 0, y: 40, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{
-                duration: 0.7,
-                delay: 0.08 * index,
-                ease: [0.25, 0.46, 0.45, 0.94],
-              }}
-              className='group relative cursor-pointer overflow-hidden rounded-2xl'
-              onClick={() => setSelectedImage(index)}
-            >
-              <div className='relative w-full aspect-[4/3]'>
-                <ImageWithFallback
-                  src={image.url}
-                  alt={image.title}
-                  className='w-full h-full object-cover transition-transform duration-700 group-hover:scale-110'
-                />
+        <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6 mb-8'>
+          <AnimatePresence>
+            {visibleImages.map((image, index) => (
+              <motion.div
+                key={image.id}
+                initial={{ opacity: 0, y: 40, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{
+                  duration: 0.7,
+                  delay: 0.08 * (index % INITIAL_COUNT),
+                  ease: [0.25, 0.46, 0.45, 0.94],
+                }}
+                layout
+                className='group relative cursor-pointer overflow-hidden rounded-2xl'
+                onClick={() => setSelectedImage(index)}
+              >
+                <div className='relative w-full aspect-[4/3]'>
+                  <ImageWithFallback
+                    src={image.url}
+                    alt={`Katalog ${image.id}`}
+                    className='w-full h-full object-cover transition-transform duration-700 group-hover:scale-110'
+                  />
 
-                <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300' />
+                  <div className='absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300' />
 
-                <div className='absolute bottom-0 left-0 right-0 p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-300'>
-                  <div className='text-xs mb-1.5 tracking-wider uppercase text-goldAccent'>
-                    {image.category}
+                  <div className='absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md opacity-0 group-hover:opacity-100 transition-all duration-300 scale-75 group-hover:scale-100 bg-goldAccent/90'>
+                    <ZoomIn className='w-5 h-5 text-greenDeep' />
                   </div>
-                  <h3 className='text-lg text-white font-normal'>
-                    {image.title}
-                  </h3>
                 </div>
-
-                <div className='absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md opacity-0 group-hover:opacity-100 transition-all duration-300 scale-75 group-hover:scale-100 bg-goldAccent/90'>
-                  <ZoomIn className='w-5 h-5 text-greenDeep' />
-                </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </div>
+
+        {!showAll && galleryImages.length > INITIAL_COUNT && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className='flex justify-center mb-16'
+          >
+            <button
+              onClick={() => setShowAll(true)}
+              className='group relative px-8 py-3.5 rounded-full text-sm font-medium tracking-wide transition-all duration-300 hover:scale-105 bg-greenDeep text-white hover:bg-greenDeep/90 border border-goldAccent/30 hover:border-goldAccent/60'
+            >
+              <span className='flex items-center gap-2'>
+                Ko&apos;proq ko&apos;rsatish
+                <span className='text-goldAccent'>
+                  (+{galleryImages.length - INITIAL_COUNT})
+                </span>
+              </span>
+            </button>
+          </motion.div>
+        )}
+
+        {showAll && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className='flex justify-center mb-16'
+          >
+            <button
+              onClick={() => setShowAll(false)}
+              className='px-8 py-3.5 rounded-full text-sm font-medium tracking-wide transition-all duration-300 hover:scale-105 bg-greenDeep/10 text-greenDeep hover:bg-greenDeep/20 border border-greenDeep/20'
+            >
+              Kamroq ko&apos;rsatish
+            </button>
+          </motion.div>
+        )}
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -269,15 +281,12 @@ export function Showroom() {
             >
               <img
                 src={galleryImages[selectedImage].url}
-                alt={galleryImages[selectedImage].title}
+                alt={`Katalog ${galleryImages[selectedImage].id}`}
                 className='w-full h-full object-contain rounded-2xl'
               />
               <div className='absolute bottom-0 left-0 right-0 p-6 rounded-b-2xl bg-gradient-to-t from-greenDeep/90 to-transparent'>
-                <div className='text-sm mb-2 text-goldAccent'>
-                  {galleryImages[selectedImage].category}
-                </div>
                 <div className='text-2xl text-white'>
-                  {galleryImages[selectedImage].title}
+                  Katalog #{galleryImages[selectedImage].id}
                 </div>
               </div>
             </motion.div>

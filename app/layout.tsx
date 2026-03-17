@@ -6,6 +6,8 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import Head from "next/head";
+import { ThemeProvider } from "@/context/ThemeContext";
+import { LanguageProvider } from "@/context/LanguageContext";
 
 export const metadata: Metadata = {
   title: "Sof Mebel | Premium mebel showroom",
@@ -91,7 +93,11 @@ export default function RootLayout({
       <body
         className={`antialiased ${brandFont.variable} ${instrumentSerif.variable} ${manrope.className}`}
       >
-        {children}
+        <ThemeProvider>
+          <LanguageProvider>
+            {children}
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

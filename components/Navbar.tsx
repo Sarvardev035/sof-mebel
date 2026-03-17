@@ -3,18 +3,22 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import Link from "next/link";
+import { useTheme } from "@/context/ThemeContext";
+import { useLanguage } from "@/context/LanguageContext";
 
-const navItems = [
-  { label: "Bosh sahifa", href: "/#bosh-sahifa" },
-  { label: "Mebel", href: "/#mebel" },
-  { label: "Aksessuarlar", href: "/#aksessuarlar" },
-  { label: "Online Magazine", href: "/online-magazine" },
-  { label: "Biz haqimizda", href: "/#biz-haqimizda" },
+const navItemKeys = [
+  { labelKey: "nav.home", href: "/#bosh-sahifa" },
+  { labelKey: "nav.furniture", href: "/#mebel" },
+  { labelKey: "nav.accessories", href: "/#aksessuarlar" },
+  { labelKey: "nav.magazine", href: "/online-magazine" },
+  { labelKey: "nav.about", href: "/#biz-haqimizda" },
 ];
 
 export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
+  const { theme, toggle: toggleTheme } = useTheme();
+  const { t, cycle: cycleLang, langLabel } = useLanguage();
 
   useEffect(() => {
     let prevScrollY = window.scrollY;
@@ -65,19 +69,48 @@ export function Navbar() {
         </Link>
 
         <nav className='hidden items-center gap-10 text-[15px] font-medium tracking-wide text-white/90 md:flex'>
-          {navItems.map(item => (
+          {navItemKeys.map(item => (
             <a
-              key={item.label}
+              key={item.labelKey}
               href={item.href}
               className='relative transition-colors duration-300 hover:text-goldAccent group'
             >
-              {item.label}
+              {t(item.labelKey)}
               <span className='absolute -bottom-1 left-0 w-0 h-[1px] bg-goldAccent transition-all duration-300 group-hover:w-full' />
             </a>
           ))}
         </nav>
 
-        <div className='flex items-center gap-4 md:hidden'>
+        <div className='hidden md:flex items-center gap-3'>
+          <button
+            onClick={toggleTheme}
+            className='flex h-9 w-9 items-center justify-center rounded-full bg-white/5 border border-white/10 text-white transition-colors hover:bg-white/10'
+            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+          >
+            {theme === 'dark' ? '☀️' : '🌙'}
+          </button>
+          <button
+            onClick={cycleLang}
+            className='flex h-9 items-center px-3 rounded-full bg-white/5 border border-white/10 text-white text-xs font-semibold transition-colors hover:bg-white/10'
+            title='Change language'
+          >
+            {langLabel}
+          </button>
+        </div>
+
+        <div className='flex items-center gap-3 md:hidden'>
+          <button
+            onClick={toggleTheme}
+            className='flex h-10 w-10 items-center justify-center rounded-full bg-white/5 border border-white/10 text-white transition-colors hover:bg-white/10'
+          >
+            {theme === 'dark' ? '☀️' : '🌙'}
+          </button>
+          <button
+            onClick={cycleLang}
+            className='flex h-10 items-center px-3 rounded-full bg-white/5 border border-white/10 text-white text-xs font-semibold transition-colors hover:bg-white/10'
+          >
+            {langLabel}
+          </button>
           <button
             type='button'
             onClick={() => setIsMobileMenuOpen(prev => !prev)}
@@ -116,14 +149,14 @@ export function Navbar() {
               id='mobile-menu'
               className='flex flex-col gap-2 py-6 border-t border-white/5'
             >
-              {navItems.map(item => (
+              {navItemKeys.map(item => (
                 <a
-                  key={item.label}
+                  key={item.labelKey}
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className='block py-3 text-lg font-medium text-white/90 transition-colors hover:text-goldAccent active:text-goldAccent'
                 >
-                  {item.label}
+                  {t(item.labelKey)}
                 </a>
               ))}
             </nav>
