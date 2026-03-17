@@ -130,24 +130,22 @@ export function Showroom() {
           </motion.p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className='grid grid-cols-2 md:grid-cols-4 gap-4 lg:gap-6 mb-16'
-        >
+        <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6 mb-16'>
           {galleryImages.map((image, index) => (
             <motion.div
               key={image.id}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 * index }}
-              className={`group relative ${image.span} cursor-pointer overflow-hidden rounded-2xl`}
+              initial={{ opacity: 0, y: 40, scale: 0.95 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{
+                duration: 0.7,
+                delay: 0.08 * index,
+                ease: [0.25, 0.46, 0.45, 0.94],
+              }}
+              className='group relative cursor-pointer overflow-hidden rounded-2xl'
               onClick={() => setSelectedImage(index)}
             >
-              <div className='relative w-full h-full min-h-[250px]'>
+              <div className='relative w-full aspect-[4/3]'>
                 <ImageWithFallback
                   src={image.url}
                   alt={image.title}
@@ -156,26 +154,22 @@ export function Showroom() {
 
                 <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300' />
 
-                <div className='absolute bottom-0 left-0 right-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300'>
-                  <div className='text-xs mb-2 tracking-wider uppercase text-goldAccent'>
+                <div className='absolute bottom-0 left-0 right-0 p-5 translate-y-2 group-hover:translate-y-0 transition-transform duration-300'>
+                  <div className='text-xs mb-1.5 tracking-wider uppercase text-goldAccent'>
                     {image.category}
                   </div>
-                  <h3 className='text-xl text-white font-normal'>
+                  <h3 className='text-lg text-white font-normal'>
                     {image.title}
                   </h3>
                 </div>
 
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileHover={{ opacity: 1, scale: 1 }}
-                  className='absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-goldAccent/90'
-                >
+                <div className='absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center backdrop-blur-md opacity-0 group-hover:opacity-100 transition-all duration-300 scale-75 group-hover:scale-100 bg-goldAccent/90'>
                   <ZoomIn className='w-5 h-5 text-greenDeep' />
-                </motion.div>
+                </div>
               </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
